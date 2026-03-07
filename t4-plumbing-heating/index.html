@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T4 Plumbing | Emergency Plumbing Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root{--primary:#0d0d0d;--secondary:#171717;--surface:#1f1f1f;--accent:#f97316;--accent-light:#fb923c;--accent-glow:rgba(249,115,22,0.3);--text:#fafafa;--text-muted:#a1a1a1;--border:rgba(255,255,255,0.08)}
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:'Outfit',sans-serif;background:var(--primary);color:var(--text);line-height:1.6;overflow-x:hidden}
+        
+        /* Animated Background */
+        .bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+        .bg::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,var(--accent-glow) 0%,transparent 70%);top:-200px;left:-200px;animation:float 15s ease-in-out infinite}
+        .bg::after{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(249,115,22,0.15) 0%,transparent 70%);bottom:-150px;right:-150px;animation:float 12s ease-in-out infinite reverse}
+        @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,30px)}}
+        
+        /* Grid Pattern */
+        .grid{position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:50px 50px;z-index:-1}
+        
+        /* Navigation */
+        nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 0;background:rgba(13,13,13,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+        .nav-inner{max-width:1200px;margin:0 auto;padding:0 40px;display:flex;justify-content:space-between;align-items:center}
+        .logo{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;color:#fff;text-decoration:none;display:flex;align-items:center;gap:12px}
+        .logo-icon{width:42px;height:42px;background:linear-gradient(135deg,var(--accent),var(--accent-light));border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px var(--accent-glow)}
+        .nav-cta{display:flex;align-items:center;gap:20px}
+        .nav-phone{color:var(--text-muted);text-decoration:none;font-weight:500;transition:color 0.3s}
+        .nav-phone:hover{color:var(--accent)}
+        
+        /* Buttons */
+        .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;background:linear-gradient(135deg,var(--accent),var(--accent-light));color:#000;border:none;border-radius:12px;font-weight:600;font-size:0.95rem;text-decoration:none;transition:all 0.3s;box-shadow:0 4px 20px var(--accent-glow)}
+        .btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--accent-glow)}
+        .btn-outline{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:12px;font-weight:600;font-size:0.95rem;text-decoration:none;transition:all 0.3s}
+        .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+        
+        /* Hero */
+        .hero{min-height:100vh;display:flex;align-items:center;padding:140px 40px 100px;position:relative}
+        .hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr 0.9fr;gap:80px;align-items:center}
+        .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;background:rgba(249,115,22,0.1);border:1px solid rgba(249,115,22,0.3);border-radius:50px;font-size:0.85rem;color:var(--accent);margin-bottom:24px;animation:fadeInUp 0.6s ease-out}
+        .hero h1{font-family:'Space Grotesk',sans-serif;font-size:4rem;font-weight:700;line-height:1.05;margin-bottom:24px;letter-spacing:-1px;animation:fadeInUp 0.6s ease-out 0.1s both}
+        .hero h1 span{background:linear-gradient(135deg,var(--accent),#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .hero-desc{font-size:1.2rem;color:var(--text-muted);margin-bottom:36px;max-width:520px;animation:fadeInUp 0.6s ease-out 0.2s both}
+        .hero-stats{display:flex;gap:40px;margin-bottom:36px;animation:fadeInUp 0.6s ease-out 0.3s both}
+        .hero-stat h3{font-family:'Space Grotesk',sans-serif;font-size:2.2rem;font-weight:700;color:var(--accent)}
+        .hero-stat p{color:var(--text-muted);font-size:0.9rem}
+        .hero-actions{display:flex;gap:16px;animation:fadeInUp 0.6s ease-out 0.4s both}
+        
+        /* Hero Card */
+        .hero-card{background:linear-gradient(135deg,var(--surface),var(--secondary));border:1px solid var(--border);border-radius:24px;padding:36px;position:relative;overflow:hidden;animation:fadeInUp 0.6s ease-out 0.3s both}
+        .hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),transparent)}
+        .hero-card-header{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+        .hero-card-icon{width:56px;height:56px;background:linear-gradient(135deg,var(--accent),var(--accent-light));border-radius:14px;display:flex;align-items:center;justify-content:center;color:#000}
+        .hero-card h4{font-size:1.3rem;font-weight:700;margin-bottom:4px}
+        .hero-card p{color:var(--text-muted);font-size:0.9rem}
+        .hero-card-services{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+        .hero-card-service{display:flex;align-items:center;gap:12px;padding:14px;background:rgba(255,255,255,0.03);border-radius:10px;border:1px solid var(--border)}
+        .hero-card-service-icon{width:32px;height:32px;background:rgba(249,115,22,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:0.8rem;font-weight:700}
+        .hero-card-service span{font-size:0.9rem;font-weight:500}
+        .hero-card-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:20px;border-top:1px solid var(--border)}
+        .hero-card-phone{font-size:1.1rem;font-weight:700;color:var(--accent)}
+        
+        /* Sections */
+        .section{padding:100px 40px;position:relative}
+        .section-dark{background:var(--secondary)}
+        .section-header{text-align:center;max-width:700px;margin:0 auto 60px}
+        .section-label{display:inline-block;padding:8px 16px;background:rgba(249,115,22,0.1);border-radius:50px;font-size:0.8rem;color:var(--accent);margin-bottom:20px;font-weight:500}
+        .section-header h2{font-family:'Space Grotesk',sans-serif;font-size:2.8rem;font-weight:700;margin-bottom:16px}
+        .section-header p{color:var(--text-muted);font-size:1.1rem}
+        
+        /* Services Grid */
+        .services-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+        .service-card{background:linear-gradient(135deg,var(--surface),var(--secondary));border:1px solid var(--border);border-radius:20px;padding:32px;transition:all 0.4s ease;position:relative;overflow:hidden}
+        .service-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,rgba(249,115,22,0.05),transparent);opacity:0;transition:opacity 0.4s}
+        .service-card:hover{transform:translateY(-8px);border-color:rgba(249,115,22,0.4);box-shadow:0 20px 40px rgba(0,0,0,0.3)}
+        .service-card:hover::before{opacity:1}
+        .service-icon{width:56px;height:56px;background:rgba(249,115,22,0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:var(--accent);position:relative}
+        .service-card h3{font-size:1.15rem;font-weight:700;margin-bottom:10px;position:relative}
+        .service-card p{color:var(--text-muted);font-size:0.9rem;position:relative}
+        
+        /* Why Choose */
+        .why-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+        .why-card{text-align:center;padding:32px 24px;background:var(--surface);border:1px solid var(--border);border-radius:16px}
+        .why-icon{width:64px;height:64px;background:linear-gradient(135deg,rgba(249,115,22,0.2),rgba(249,115,22,0.05));border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:var(--accent)}
+        .why-card h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+        .why-card p{color:var(--text-muted);font-size:0.85rem}
+        
+        /* Testimonials */
+        .testimonials-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+        .testimonial-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px;position:relative}
+        .testimonial-card::before{content:'"' ;position:absolute;top:20px;right:24px;font-family:'Space Grotesk',sans-serif;font-size:5rem;color:var(--accent);opacity:0.2;line-height:1}
+        .testimonial-text{font-size:1rem;color:var(--text-muted);margin-bottom:20px;line-height:1.7}
+        .testimonial-author{display:flex;align-items:center;gap:12px}
+        .testimonial-avatar{width:48px;height:48px;background:linear-gradient(135deg,var(--accent),var(--accent-light));border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#000}
+        .testimonial-name{font-weight:600}
+        .testimonial-location{font-size:0.85rem;color:var(--text-muted)}
+        
+        /* CTA */
+        .cta{text-align:center;padding:100px 40px;position:relative}
+        .cta-inner{max-width:700px;margin:0 auto;background:linear-gradient(135deg,var(--surface),var(--secondary));border:1px solid rgba(249,115,22,0.2);border-radius:28px;padding:64px;position:relative;overflow:hidden}
+        .cta-inner::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+        .cta h2{font-family:'Space Grotesk',sans-serif;font-size:2.4rem;font-weight:700;margin-bottom:16px}
+        .cta p{color:var(--text-muted);font-size:1.1rem;margin-bottom:32px}
+        .cta-phone{display:inline-flex;align-items:center;gap:12px;font-size:1.3rem;font-weight:700;color:var(--accent);text-decoration:none;margin-top:16px}
+        
+        /* Footer */
+        footer{padding:48px;border-top:1px solid var(--border);position:relative}
+        .footer-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+        .footer-logo{display:flex;align-items:center;gap:12px}
+        .footer-copy{color:var(--text-muted);font-size:0.9rem}
+        .footer-contact{display:flex;gap:24px}
+        .footer-contact a{color:var(--text-muted);text-decoration:none;transition:color 0.3s}
+        .footer-contact a:hover{color:var(--accent)}
+        
+        /* Animations */
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        
+        /* Responsive */
+        @media(max-width:1000px){.hero-inner{grid-template-columns:1fr}.services-grid{grid-template-columns:repeat(2,1fr)}.why-grid{grid-template-columns:repeat(2,1fr)}.testimonials-grid{grid-template-columns:1fr}}
+        @media(max-width:700px){.hero h1{font-size:2.5rem}.nav-inner{padding:0 20px}.hero,.section,.cta{padding:120px 20px 60px}.services-grid,.why-grid,.testimonials-grid{grid-template-columns:1fr}.hero-actions{flex-direction:column}}
+    </style>
+</head>
+<body>
+    <div class="bg"></div><div class="grid"></div>
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i data-lucide="wrench" style="width:20px;height:20px;color:#fff"></i></div>
+                T4 Plumbing
+            </a>
+            <div class="nav-cta">
+                <a href="tel:07760244444" class="nav-phone">📞 07951 089661</a>
+                <a href="#contact" class="btn">Get Quote</a>
+            </div>
+        </div>
+    </nav>
+    
+    <section class="hero">
+        <div class="hero-inner">
+            <div>
+                <div class="hero-badge"><i data-lucide="zap" style="width:16px;height:16px"></i>24/7 Emergency Service</div>
+                <h1>Expert <span>Plumbing</span> Services</h1>
+                <p class="hero-desc">Professional plumbing solutions across London. From emergency repairs to installations, we deliver quality workmanship you can trust.</p>
+                <div class="hero-stats">
+                    <div><h3>15+</h3><p>Years Experience</p></div>
+                    <div><h3>5000+</h3><p>Jobs Completed</p></div>
+                    <div><h3>100%</h3><p>Satisfaction</p></div>
+                </div>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn"><i data-lucide="phone" style="width:18px;height:18px"></i>Call Now</a>
+                    <a href="#services" class="btn-outline">Our Services</a>
+                </div>
+            </div>
+            <div class="hero-card">
+                <div class="hero-card-header">
+                    <div class="hero-card-icon"><i data-lucide="wrench" style="width:24px;height:24px"></i></div>
+                    <div><h4>T4 Plumbing</h4><p>Professional Services</p></div>
+                </div>
+                <div class="hero-card-services">
+                    <div class="hero-card-service"><div class="hero-card-service-icon">✓</div><span>Emergency</span></div>
+                    <div class="hero-card-service"><div class="hero-card-service-icon">✓</div><span>Boilers</span></div>
+                    <div class="hero-card-service"><div class="hero-card-service-icon">✓</div><span>Leaks</span></div>
+                    <div class="hero-card-service"><div class="hero-card-service-icon">✓</div><span>Bathrooms</span></div>
+                </div>
+                <div class="hero-card-bottom">
+                    <span class="hero-card-phone">📞 07951 089661</span>
+                    <a href="#contact" class="btn" style="padding:10px 18px;font-size:0.85rem">Contact</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section section-dark" id="services">
+        <div class="section-header">
+            <span class="section-label">Our Services</span>
+            <h2>Plumbing Solutions</h2>
+            <p>Comprehensive plumbing services for residential and commercial properties</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i data-lucide="zap" style="width:24px;height:24px"></i></div>
+                <h3>Emergency Plumbing</h3>
+                <p>24/7 emergency service for urgent plumbing issues. Fast response times.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i data-lucide="thermometer" style="width:24px;height:24px"></i></div>
+                <h3>Boiler Services</h3>
+                <p>Installation, repair and maintenance for all boiler types.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i data-lucide="droplets" style="width:24px;height:24px"></i></div>
+                <h3>Leak Detection</h3>
+                <p>Advanced leak detection and repair services.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i data-lucide="bath" style="width:24px;height:24px"></i></div>
+                <h3>Bathroom Fitting</h3>
+                <p>Complete bathroom installation and renovation services.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i data-lucide="waves" style="width:24px;height:24px"></i></div>
+                <h3>Heating Services</h3>
+                <p>Central heating installation and repairs.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i data-lucide="home" style="width:24px;height:24px"></i></div>
+                <h3>General Plumbing</h3>
+                <p>All aspects of domestic and commercial plumbing.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section">
+        <div class="section-header">
+            <span class="section-label">Why Choose Us</span>
+            <h2>The T4 Plumbing Difference</h2>
+        </div>
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-icon"><i data-lucide="clock" style="width:28px;height:28px"></i></div>
+                <h3>Fast Response</h3>
+                <p>Same-day service available</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon"><i data-lucide="award" style="width:28px;height:28px"></i></div>
+                <h3>Certified Experts</h3>
+                <p>Fully qualified plumbers</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon"><i data-lucide="shield-check" style="width:28px;height:28px"></i></div>
+                <h3>Guaranteed Work</h3>
+                <p>12-month guarantee on all work</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon"><i data-lucide="wallet" style="width:28px;height:28px"></i></div>
+                <h3>Fair Pricing</h3>
+                <p>No hidden costs</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section section-dark">
+        <div class="section-header">
+            <span class="section-label">Testimonials</span>
+            <h2>What Our Clients Say</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Excellent service! The plumber arrived promptly, diagnosed the issue quickly, and fixed it efficiently. Highly recommend!"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">JM</div>
+                    <div><div class="testimonial-name">John M.</div><div class="testimonial-location">Ealing, London</div></div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Professional and reliable. They transformed our bathroom and the quality of work was outstanding. Great team!"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">SP</div>
+                    <div><div class="testimonial-name">Sarah P.</div><div class="testimonial-location">South London</div></div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Called them for an emergency leak on a Sunday. They arrived within the hour and sorted everything. Fantastic service!"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">DK</div>
+                    <div><div class="testimonial-name">David K.</div><div class="testimonial-location">West London</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta" id="contact">
+        <div class="cta-inner">
+            <h2>Need a Plumber?</h2>
+            <p>Get in touch for a free, no-obligation quote. We're here to help!</p>
+            <a href="tel:07760244444" class="btn"><i data-lucide="phone" style="width:20px;height:20px"></i>Call 07951 089661</a>
+            <a href="#" class="cta-phone">📍 69 Seventh Avenue, East London, London E12 5JL</a>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-logo">
+                <div class="logo-icon"><i data-lucide="wrench" style="width:18px;height:18px;color:#fff"></i></div>
+                <span style="font-weight:700">T4 Plumbing</span>
+            </div>
+            <div class="footer-copy">© 2026 T4 Plumbing. All rights reserved.</div>
+            <div class="footer-contact">
+                <a href="tel:07760244444">07951 089661</a>
+            </div>
+        </div>
+    </footer>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
